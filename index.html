@@ -1,0 +1,74 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <title>三件套魔法演示</title>
+    
+    <!-- 1. 这里是 CSS：负责把网页变漂亮 -->
+    <style>
+        body {
+            font-family: 'Microsoft YaHei', sans-serif;
+            background-color: #ffeaa7;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            height: 100vh;
+            margin: 0;
+        }
+        .card {
+            background: white;
+            padding: 30px;
+            border-radius: 12px;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.1);
+            text-align: center;
+            transition: all 0.3s;
+        }
+        button {
+            background-color: #ff7675;
+            color: white;
+            border: none;
+            padding: 10px 20px;
+            font-size: 16px;
+            border-radius: 6px;
+            cursor: pointer;
+        }
+        button:hover {
+            background-color: #0056b3; /* 鼠标悬停时变深蓝色 */
+        }
+    </style>
+</head>
+<body>
+
+    <!-- 2. 这里是 HTML：负责放内容和按钮 -->
+    <div class="card">
+        <h1 id="greeting">这是一个测试网站</h1>
+        <p>点击下方的按钮，让 JavaScript 施展魔法。</p>
+        <p styel="color: gray;
+         font-size:14px;">本网页有我参与支持。</p>
+        <button id="magicBtn">点击见证魔法</button>
+    </div>
+
+    <!-- 3. 这里是 JavaScript：负责处理点击互动 -->
+    <script>
+    // 1. 初始化一个计数器变量，从 0 开始
+    let count = 0;
+
+    // 2. 找到网页里的按钮和标题
+    const button = document.getElementById('magicBtn');
+    const greeting = document.getElementById('greeting');
+
+    // 3. 重新绑定点击事件
+    button.addEventListener('click', function() {
+        count = count + 1; // 每次点击，数量加 1
+        
+        // 动态改变网页上的文字
+        greeting.innerText = "❤️ 谢谢你的点赞！";
+        button.innerText = "已点赞 " + count + " 次";
+        
+        // 让按钮变红
+        button.style.backgroundColor = "#ff7675";
+    });
+</script>
+
+</body>
+</html>
